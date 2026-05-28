@@ -1,0 +1,16 @@
+
+Use cWebView.pkg
+Use cWebButton.pkg
+
+Object oMainView is a cWebView
+    Set psCaption to "Main View"
+
+    Object oBtnCustomers is a cWebButton
+        Set psCaption to "Ir a Select Clientes"
+
+        Procedure OnClick
+            Send NavigateForward of oCustomerSelectView
+        End_Procedure
+    End_Object
+
+End_Object

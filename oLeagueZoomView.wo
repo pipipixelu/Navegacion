@@ -1,0 +1,27 @@
+
+Use cWebView.pkg
+Use cWebButton.pkg
+Use cWebGrid.pkg
+
+Object oLeagueZoomView is a cWebView
+    Set psCaption to "Zoom Liga"
+
+    Property String psLeagueId
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData
+        Set psLeagueId to NavigateData.sRowID
+    End_Procedure
+
+    Object oBtnTeams is a cWebButton
+        Set psCaption to "Mostrar equipos de esta liga"
+
+        Procedure OnClick
+            Send NavigateForward of oTeamsView
+        End_Procedure
+    End_Object
+
+    Object oTeamsGrid is a cWebGrid
+        // Grid filtrado por liga
+    End_Object
+
+End_Object

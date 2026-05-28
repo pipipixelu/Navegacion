@@ -1,0 +1,25 @@
+
+Use cWebView.pkg
+Use cWebButton.pkg
+
+Object oCustomerZoomView is a cWebView
+    Set psCaption to "Zoom Cliente"
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData
+        Showln "Abriendo Zoom Cliente"
+        Showln ("RowID recibido: " + NavigateData.sRowID)
+    End_Procedure
+
+    Procedure OnGetNavigateBackData tWebNavigateData ByRef NavigateData
+        Move ntNavigateForward to NavigateData.eNavigateType
+    End_Procedure
+
+    Object oBtnBack is a cWebButton
+        Set psCaption to "Volver"
+
+        Procedure OnClick
+            Send NavigateClose
+        End_Procedure
+    End_Object
+
+End_Object

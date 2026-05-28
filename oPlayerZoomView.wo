@@ -1,0 +1,20 @@
+
+Use cWebView.pkg
+Use cWebButton.pkg
+
+Object oPlayerZoomView is a cWebView
+    Set psCaption to "Zoom Jugador"
+
+    Object oBtnPositions is a cWebButton
+        Set psCaption to "Ir a posiciones"
+
+        Procedure OnClick
+            tWebNavigateData NavigateData
+
+            Move ntNavigateForwardCustom to NavigateData.eNavigateType
+
+            Send NavigateForward of oPositionSelectView NavigateData
+        End_Procedure
+    End_Object
+
+End_Object

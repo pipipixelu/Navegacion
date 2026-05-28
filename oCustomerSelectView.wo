@@ -1,0 +1,19 @@
+
+Use cWebView.pkg
+Use cWebGrid.pkg
+
+Object oCustomerSelectView is a cWebView
+    Set psCaption to "Select Clientes"
+
+    Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData
+        Move ntNavigateForward to NavigateData.eNavigateType
+    End_Procedure
+
+    Procedure OnNavigateForward tWebNavigateData NavigateData
+        Showln "Entrando en Select Clientes"
+    End_Procedure
+
+    Object oCustomerGrid is a cWebGrid
+    End_Object
+
+End_Object
